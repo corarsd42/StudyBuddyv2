@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFD7A8 50%, #FFC288 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #FFFEF9;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 50%, #FFD7A8 100%);
+            padding: 35px;
+            text-align: center;
+            border-bottom: 5px solid #F4A460;
+        }
+
+        .header h1 {
+            color: #8B5A3C;
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+            font-weight: 800;
+        }
+
+        .points-display {
+            background: linear-gradient(135deg, #CD853F 0%, #BC7642 100%);
+            color: #FFF;
+            padding: 12px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(205,133,63,0.3);
+        }
+
+        .owl-container {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(180deg, #FFF9F0 0%, #FFFEF9 100%);
+        }
+
+        .owl {
+            width: 280px;
+            height: 320px;
+            margin: 0 auto;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .owl-body {
+            width: 200px;
+            height: 220px;
+            background: linear-gradient(135deg, #D2B48C 0%, #C9A875 30%, #BF9A66 70%, #C9A875 100%);
+            border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: inset -15px -15px 30px rgba(139,90,60,0.15), 
+                        inset 15px 15px 30px rgba(255,255,255,0.3),
+                        0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .owl-wing {
+            width: 75px;
+            height: 110px;
+            background: linear-gradient(135deg, #BF9A66 0%, #C9A875 50%, #D2B48C 100%);
+            border-radius: 0 60% 60% 50%;
+            position: absolute;
+            top: 65px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .owl-wing.left {
+            left: -35px;
+            transform: rotate(-15deg);
+            animation: flapLeft 2.5s ease-in-out infinite;
+        }
+
+        .owl-wing.right {
+            right: -35px;
+            transform: rotate(15deg) scaleX(-1);
+            animation: flapRight 2.5s ease-in-out infinite;
+        }
+
+        @keyframes flapLeft {
+            0%, 100% { transform: rotate(-15deg); }
+            50% { transform: rotate(-22deg); }
+        }
+
+        @keyframes flapRight {
+            0%, 100% { transform: rotate(15deg) scaleX(-1); }
+            50% { transform: rotate(22deg) scaleX(-1); }
+        }
+
+        .owl-face {
+            width: 160px;
+            height: 120px;
+            background: linear-gradient(135deg, #F5DEB3 0%, #EDD9A8 50%, #E5CE9D 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: inset 0 -8px 20px rgba(139,90,60,0.08),
+                        0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .owl-eye {
+            width: 50px;
+            height: 55px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F8F8FF 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 28px;
+            border: 3px solid #8B5A3C;
+            box-shadow: inset 0 3px 8px rgba(0,0,0,0.08),
+                        0 3px 10px rgba(139,90,60,0.2);
+        }
+
+        .owl-eye.left { left: 25px; }
+        .owl-eye.right { right: 25px; }
+
+        .owl-pupil {
+            width: 22px;
+            height: 26px;
+            background: radial-gradient(circle at 30% 30%, #3D2817 0%, #1a1a1a 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: blink 5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 96%, 100% { height: 26px; }
+            98% { height: 2px; }
+        }
+
+        .owl-pupil::after {
+            content: '';
+            width: 8px;
+            height: 10px;
+            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.6) 100%);
+            border-radius: 50%;
+            position: absolute;
+            top: 5px;
+            left: 5px;
+        }
+
+        .glasses {
+            width: 135px;
+            height: 55px;
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .glass {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #3D2817;
+            border-radius: 50%;
+            position: absolute;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+            box-shadow: inset 0 3px 8px rgba(255,255,255,0.4),
+                        0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .glass.left { left: 0; }
+        .glass.right { right: 0; }
+
+        .glasses::before {
+            content: '';
+            width: 25px;
+            height: 4px;
+            background: #3D2817;
+            position: absolute;
+            top: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .owl-beak {
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #FFB347 0%, #FFA54F 100%);
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            clip-path: polygon(50% 100%, 0 0, 100% 0);
+            box-shadow: 0 3px 5px rgba(0,0,0,0.15);
+            filter: brightness(1.1);
+        }
+
+        .grad-cap {
+            width: 160px;
+            height: 10px;
+            background: linear-gradient(135deg, #2C1810 0%, #3D2817 50%, #2C1810 100%);
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotateX(55deg);
+            border-radius: 3px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3),
+                        inset 0 2px 4px rgba(255,255,255,0.1);
+        }
+
+        .grad-cap::before {
+            content: '';
+            width: 70px;
+            height: 45px;
+            background: linear-gradient(135deg, #2C1810 0%, #3D2817 100%);
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 8px 8px 0 0;
+            box-shadow: inset -3px -3px 8px rgba(0,0,0,0.3),
+                        inset 3px 3px 8px rgba(255,255,255,0.05);
+        }
+
+        .tassel {
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(180deg, #DAA520 0%, #FFD700 100%);
+            position: absolute;
+            top: -40px;
+            right: 20px;
+            box-shadow: 0 2px 6px rgba(218,165,32,0.4);
+        }
+
+        .tassel::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle at 30% 30%, #FFD700 0%, #DAA520 100%);
+            border-radius: 50%;
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 3px 8px rgba(218,165,32,0.5);
+        }
+
+        .tabs {
+            display: flex;
+            background: linear-gradient(135deg, #CD853F 0%, #BC7642 100%);
+            border-bottom: 4px solid #A0653A;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: transparent;
+            color: #FFF;
+            border: none;
+            font-size: 1em;
+            font-weight: 700;
+            transition: all 0.3s;
+            border-right: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .tab:last-child {
+            border-right: none;
+        }
+
+        .tab:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%);
+            color: #8B5A3C;
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-content {
+            display: none;
+            padding: 35px;
+            min-height: 400px;
+            animation: fadeIn 0.5s;
+            background: #FFFEF9;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .outfit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .outfit-card {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F0 100%);
+            border: 3px solid #F4A460;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(244,164,96,0.2);
+        }
+
+        .outfit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(244,164,96,0.4);
+            border-color: #CD853F;
+        }
+
+        .outfit-card.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .timer-section {
+            text-align: center;
+        }
+
+        .timer-display {
+            font-size: 4.5em;
+            color: #8B5A3C;
+            font-weight: 800;
+            margin: 30px 0;
+            text-shadow: 3px 3px 6px rgba(139,90,60,0.15);
+            letter-spacing: 3px;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .timer-preset {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #FFE4B5 0%, #FFDAB9 100%);
+            border: 2px solid #F4A460;
+            border-radius: 15px;
+            color: #8B5A3C;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(244,164,96,0.2);
+        }
+
+        .timer-preset:hover {
+            background: linear-gradient(135deg, #FFDAB9 0%, #FFD7A8 100%);
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(244,164,96,0.3);
+        }
+
+        .timer-button {
+            padding: 16px 45px;
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #CD853F 0%, #BC7642 100%);
+            color: #FFF;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            margin: 0 10px;
+            box-shadow: 0 5px 15px rgba(205,133,63,0.3);
+        }
+
+        .timer-button:hover {
+            background: linear-gradient(135deg, #BC7642 0%, #A0653A 100%);
+            transform: scale(1.08);
+            box-shadow: 0 7px 20px rgba(205,133,63,0.4);
+        }
+
+        .study-method {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F0 100%);
+            border-left: 6px solid #F4A460;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .study-method:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(244,164,96,0.2);
+        }
+
+        .study-method h3 {
+            color: #8B5A3C;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        .homework-helper textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 18px;
+            border: 3px solid #F4A460;
+            border-radius: 15px;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF9F0 100%);
+            transition: all 0.3s;
+        }
+
+        .homework-helper textarea:focus {
+            outline: none;
+            border-color: #CD853F;
+            box-shadow: 0 0 15px rgba(244,164,96,0.3);
+        }
+
+        .homework-helper button {
+            margin-top: 18px;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, #CD853F 0%, #BC7642 100%);
+            color: #FFF;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(205,133,63,0.3);
+        }
+
+        .homework-helper button:hover {
+            background: linear-gradient(135deg, #BC7642 0%, #A0653A 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(205,133,63,0.4);
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #FFF9F0 0%, #FFE4B5 100%);
+            border: 3px solid #F4A460;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 15px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(244,164,96,0.2);
+        }
+
+        .hint-box.show {
+            display: block;
+        }
+
+        h2 {
+            color: #8B5A3C;
+            margin-bottom: 25px;
+            font-size: 2em;
+            font-weight: 800;
+        }
+
+        .season-indicator {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #CD853F 0%, #BC7642 100%);
+            color: #FFF;
+            border-radius: 25px;
+            margin: 15px 0;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(205,133,63,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦉 Study Buddy</h1>
+            <div class="points-display">⭐ Points: <span id="points">0</span></div>
+        </div>
+
+        <div class="owl-container">
+            <div class="owl">
+                <div class="grad-cap">
+                    <div class="tassel"></div>
+                </div>
+                <div class="owl-body">
+                    <div class="owl-wing left"></div>
+                    <div class="owl-wing right"></div>
+                    <div class="owl-face">
+                        <div class="glasses">
+                            <div class="glass left"></div>
+                            <div class="glass right"></div>
+                        </div>
+                        <div class="owl-eye left">
+                            <div class="owl-pupil"></div>
+                        </div>
+                        <div class="owl-eye right">
+                            <div class="owl-pupil"></div>
+                        </div>
+                        <div class="owl-beak"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="openTab('customization')">🎨 Owl Style</button>
+            <button class="tab" onclick="openTab('timer')">⏱️ Study Timer</button>
+            <button class="tab" onclick="openTab('tips')">📚 Study Tips</button>
+            <button class="tab" onclick="openTab('homework')">❓ Homework Help</button>
+        </div>
+
+        <div id="customization" class="tab-content active">
+            <h2>Customize Your Owl</h2>
+            <div class="season-indicator">🍂 Current Season: Fall</div>
+            <div class="outfit-grid">
+                <div class="outfit-card" onclick="selectOutfit('scarf')">
+                    <div style="font-size: 3em;">🧣</div>
+                    <p><strong>Cozy Scarf</strong></p>
+                    <p>50 points</p>
+                </div>
+                <div class="outfit-card" onclick="selectOutfit('sweater')">
+                    <div style="font-size: 3em;">🧥</div>
+                    <p><strong>Fall Sweater</strong></p>
+                    <p>75 points</p>
+                </div>
+                <div class="outfit-card locked">
+                    <div style="font-size: 3em;">🎅</div>
+                    <p><strong>Santa Hat</strong></p>
+                    <p>100 points</p>
+                    <p style="color: #888;">Coming in Winter!</p>
+                </div>
+                <div class="outfit-card locked">
+                    <div style="font-size: 3em;">🎄</div>
+                    <p><strong>Christmas Outfit</strong></p>
+                    <p>150 points</p>
+                    <p style="color: #888;">Coming in Winter!</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="timer" class="tab-content">
+            <h2>Study Timer</h2>
+            <div class="timer-section">
+                <div class="timer-display" id="timerDisplay">00:00</div>
+                
+                <div class="timer-controls">
+                    <button class="timer-preset" onclick="setTimer(25)">25 min Focus</button>
+                    <button class="timer-preset" onclick="setTimer(30)">30 min Study</button>
+                    <button class="timer-preset" onclick="setTimer(60)">1 Hour Deep Work</button>
+                </div>
+
+                <div>
+                    <button class="timer-button" id="startBtn" onclick="toggleTimer()">Start</button>
+                    <button class="timer-button" onclick="resetTimer()">Reset</button>
+                </div>
+
+                <p style="margin-top: 20px; color: #8B4513;"><strong>⚠️ Don't leave the page or your timer will reset!</strong></p>
+                <p style="margin-top: 10px; color: #666;">Earn 1 point per minute of study time</p>
+            </div>
+        </div>
+
+        <div id="tips" class="tab-content">
+            <h2>Study Tips & Techniques</h2>
+            
+            <div class="study-method">
+                <h3>🍅 Pomodoro Technique</h3>
+                <p>Study for 25 minutes, then take a 5-minute break. After 4 sessions, take a longer 15-30 minute break. This helps maintain focus and prevents burnout.</p>
+            </div>
+
+            <div class="study-method">
+                <h3>📝 Active Recall</h3>
+                <p>Instead of just re-reading notes, test yourself! Close your book and try to write down everything you remember. This strengthens memory retention.</p>
+            </div>
+
+            <div class="study-method">
+                <h3>🗂️ Spaced Repetition</h3>
+                <p>Review material at increasing intervals (1 day, 3 days, 1 week, 2 weeks). This helps move information into long-term memory.</p>
+            </div>
+
+            <div class="study-method">
+                <h3>🎨 Mind Mapping</h3>
+                <p>Create visual diagrams connecting concepts. Start with a central idea and branch out with related topics. Great for visual learners!</p>
+            </div>
+
+            <div class="study-method">
+                <h3>👥 Feynman Technique</h3>
+                <p>Explain the concept in simple terms as if teaching someone else. If you get stuck, review that part again. Understanding = ability to explain simply.</p>
+            </div>
+
+            <div class="study-method">
+                <h3>📚 SQ3R Method</h3>
+                <p>Survey, Question, Read, Recite, Review. Preview the material, form questions, read actively, recite key points, then review everything.</p>
+            </div>
+        </div>
+
+        <div id="homework" class="tab-content">
+            <h2>Homework Helper</h2>
+            <div class="homework-helper">
+                <p style="margin-bottom: 15px; color: #666;">Paste your homework question below and get helpful hints (not the answer!):</p>
+                <textarea id="homeworkQuestion" placeholder="Example: Solve for x: 2x + 5 = 15"></textarea>
+                <button onclick="getHints()">Get Hints 💡</button>
+                
+                <div class="hint-box" id="hintBox">
+                    <h3 style="color: #8B4513; margin-bottom: 10px;">💡 Helpful Hints:</h3>
+                    <div id="hints"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let points = 0;
+        let timerInterval = null;
+        let timeLeft = 0;
+        let isRunning = false;
+
+        function openTab(tabName) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function selectOutfit(outfit) {
+            const outfitCosts = { scarf: 50, sweater: 75 };
+            const cost = outfitCosts[outfit];
+            
+            if (points >= cost) {
+                points -= cost;
+                updatePoints();
+                alert(`🎉 You got the ${outfit}! (Feature coming soon)`);
+            } else {
+                alert(`You need ${cost - points} more points to unlock this outfit!`);
+            }
+        }
+
+        function setTimer(minutes) {
+            if (!isRunning) {
+                timeLeft = minutes * 60;
+                updateTimerDisplay();
+            }
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('startBtn');
+            
+            if (isRunning) {
+                clearInterval(timerInterval);
+                btn.textContent = 'Start';
+                isRunning = false;
+            } else {
+                if (timeLeft === 0) {
+                    alert('Please select a timer duration first!');
+                    return;
+                }
+                
+                isRunning = true;
+                btn.textContent = 'Pause';
+                
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    
+                    if (timeLeft % 60 === 0) {
+                        points++;
+                        updatePoints();
+                    }
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        isRunning = false;
+                        btn.textContent = 'Start';
+                        alert('🎉 Great job! You completed your study session!');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 0;
+            isRunning = false;
+            document.getElementById('startBtn').textContent = 'Start';
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updatePoints() {
+            document.getElementById('points').textContent = points;
+        }
+
+        function getHints() {
+            const question = document.getElementById('homeworkQuestion').value.trim();
+            const hintBox = document.getElementById('hintBox');
+            const hintsDiv = document.getElementById('hints');
+            
+            if (!question) {
+                alert('Please enter a question first!');
+                return;
+            }
+            
+            let hints = '';
+            
+            if (question.toLowerCase().includes('solve') || question.includes('x') || question.includes('=')) {
+                hints = `
+                    <p>📌 <strong>Step 1:</strong> Identify what you're solving for (usually x or another variable)</p>
+                    <p>📌 <strong>Step 2:</strong> Try to isolate the variable on one side of the equation</p>
+                    <p>📌 <strong>Step 3:</strong> Use inverse operations (opposite operations) to move numbers</p>
+                    <p>📌 <strong>Step 4:</strong> Remember: what you do to one side, do to the other!</p>
+                    <p>💡 <strong>Tip:</strong> Work backwards from the order of operations</p>
+                `;
+            } else if (question.toLowerCase().includes('factor') || question.toLowerCase().includes('expand')) {
+                hints = `
+                    <p>📌 <strong>Step 1:</strong> Look for common factors in all terms</p>
+                    <p>📌 <strong>Step 2:</strong> Check if it's a special pattern (difference of squares, perfect square)</p>
+                    <p>📌 <strong>Step 3:</strong> Try grouping terms if there are 4+ terms</p>
+                    <p>💡 <strong>Tip:</strong> Always check your answer by expanding it back</p>
+                `;
+            } else if (question.toLowerCase().includes('graph') || question.toLowerCase().includes('plot')) {
+                hints = `
+                    <p>📌 <strong>Step 1:</strong> Identify the type of function (linear, quadratic, etc.)</p>
+                    <p>📌 <strong>Step 2:</strong> Find key points (y-intercept, x-intercepts, vertex)</p>
+                    <p>📌 <strong>Step 3:</strong> Plot these points on your graph</p>
+                    <p>📌 <strong>Step 4:</strong> Connect the points with the appropriate curve or line</p>
+                    <p>💡 <strong>Tip:</strong> Make a table of values if you're unsure</p>
+                `;
+            } else {
+                hints = `
+                    <p>📌 <strong>General Tips:</strong></p>
+                    <p>• Read the question carefully and underline key information</p>
+                    <p>• Write down what you know and what you need to find</p>
+                    <p>• Break the problem into smaller steps</p>
+                    <p>• Draw a diagram if it helps visualize the problem</p>
+                    <p>• Check if you've learned a similar problem before</p>
+                    <p>💡 <strong>Remember:</strong> Show all your work step by step!</p>
+                `;
+            }
+            
+            hintsDiv.innerHTML = hints;
+            hintBox.classList.add('show');
+        }
+
+        window.addEventListener('beforeunload', (e) => {
+            if (isRunning) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+    </script>
+</body>
+</html>
